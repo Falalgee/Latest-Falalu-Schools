@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Staff at Falalu Schools – meet our dedicated principal, vice-principal, teaching, and administrative team.">
+    <title>Staff | Falalu Schools</title>
+
+    <!-- Tailwind CSS + Forms plugin -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f4f7fb',
+                            100: '#e8eef6',
+                            200: '#cbd8ed',
+                            300: '#9db7df',
+                            400: '#6b91cc',
+                            500: '#4b73b9',
+                            600: '#3a5b9e',
+                            700: '#324a80',
+                            800: '#2d3f6a',
+                            900: '#0a1628',
+                            950: '#060e1a',
+                        },
+                        accent: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            800: '#1e3a8a',
+                            900: '#1e3a5f',
+                        },
+                        warm: '#f8f7f4',
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    },
+                    spacing: {
+                        'section': '160px',
+                        'gutter': '24px',
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.7s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: 0, transform: 'translateY(30px)' },
+                            '100%': { opacity: 1, transform: 'translateY(0)' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark .glass-nav {
+            background: rgba(10, 22, 40, 0.85);
+        }
+
+        /* Staff card hover effect */
+        .staff-card:hover .staff-img {
+            transform: scale(1.05);
+        }
+        .staff-img {
+            transition: transform 0.4s ease;
+        }
+    </style>
+</head>
+<body class="bg-warm dark:bg-brand-950 text-brand-900 dark:text-brand-100 font-body antialiased">
+
+    <!-- ===== Header ===== -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-nav border-b border-brand-200/20 dark:border-brand-700/30 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <a href="index.html" class="flex items-center gap-2 text-brand-900 dark:text-white font-display text-2xl lg:text-3xl font-bold tracking-tight">
+                    <span class="material-symbols-outlined text-accent-500 text-3xl">school</span>
+                    Falalu Schools
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium">
+                    <a href="index.html" class="text-brand-700 dark:text-brand-200 hover:text-accent-500 transition">Home</a>
+                    <a href="about.html" class="text-brand-700 dark:text-brand-200 hover:text-accent-500 transition">About Us</a>
+                    <a href="admissions.html" class="text-brand-700 dark:text-brand-200 hover:text-accent-500 transition">Admissions</a>
+                    <a href="academics.html" class="text-brand-700 dark:text-brand-200 hover:text-accent-500 transition">Academics</a>
+                    <a href="gallery.html" class="text-brand-700 dark:text-brand-200 hover:text-accent-500 transition">Gallery</a>
+                    <a href="news.html" class="text-brand-700 dark:text-brand-200 hover:text-accent-500 transition">News</a>
+                    <a href="#" class="text-accent-600 dark:text-accent-400 border-b-2 border-accent-500 pb-1">Staff</a>
+                    <a href="#" class="text-brand-700 dark:text-brand-200 hover:text-accent-500 transition">Contact</a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <button id="theme-toggle" class="p-2 rounded-full text-brand-700 dark:text-brand-200 hover:bg-brand-100 dark:hover:bg-brand-800 transition-colors" aria-label="Toggle dark mode">
+                        <span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
+                    </button>
+                    <a href="admissions.html#apply" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-accent-500 text-white text-sm font-semibold hover:bg-accent-600 transition shadow-lg shadow-accent-500/25 active:scale-95">
+                        Apply Now
+                    </a>
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-full text-brand-700 dark:text-brand-200 hover:bg-brand-100 dark:hover:bg-brand-800" aria-label="Open menu">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="lg:hidden hidden border-t border-brand-200/20 dark:border-brand-700/30 bg-white/95 dark:bg-brand-900/95 backdrop-blur-md">
+            <nav class="flex flex-col px-4 py-4 gap-3 text-sm font-medium">
+                <a href="index.html" class="text-brand-700 dark:text-brand-200 py-2 pl-3 hover:text-accent-500">Home</a>
+                <a href="about.html" class="text-brand-700 dark:text-brand-200 py-2 pl-3 hover:text-accent-500">About Us</a>
+                <a href="admissions.html" class="text-brand-700 dark:text-brand-200 py-2 pl-3 hover:text-accent-500">Admissions</a>
+                <a href="academics.html" class="text-brand-700 dark:text-brand-200 py-2 pl-3 hover:text-accent-500">Academics</a>
+                <a href="gallery.html" class="text-brand-700 dark:text-brand-200 py-2 pl-3 hover:text-accent-500">Gallery</a>
+                <a href="news.html" class="text-brand-700 dark:text-brand-200 py-2 pl-3 hover:text-accent-500">News</a>
+                <a href="#" class="text-accent-600 dark:text-accent-400 py-2 border-l-4 border-accent-500 pl-3">Staff</a>
+                <a href="#" class="text-brand-700 dark:text-brand-200 py-2 pl-3 hover:text-accent-500">Contact</a>
+                <a href="admissions.html#apply" class="inline-flex items-center justify-center px-5 py-2.5 mt-2 rounded-full bg-accent-500 text-white text-sm font-semibold hover:bg-accent-600 transition">Apply Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pt-16 lg:pt-20">
+
+        <!-- ===== Hero Section ===== -->
+        <section class="relative min-h-[50vh] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB5-XR3_ZKKBufJzeUBooTwDRJR9qhk80scK6BXrmy7HI3aTwkGhvwZhznWNPowP6hlWKmSsPPx5Q022Twaer_dr-249NSlPAbjheAGso7Rm4_6OAF62O2-7wSTNX-5Qno1q9XrHJlG4C3O8mTQLWEcwSYvsvKcStQO2m3177pramBUXXz2jinp_ySKz_-YY79qANnj8CLv3v7efrcXvY78pB6evsFIkareBFzmjtbg7xQYvjkHDeeqiOpSUZnY625x-74QMFoJCRrS');"></div>
+            <div class="absolute inset-0 bg-brand-900/60 mix-blend-multiply"></div>
+            <div class="relative z-10 text-center px-4 max-w-3xl">
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4 animate-fade-up">Our Faculty & Staff</h1>
+                <p class="text-lg sm:text-xl text-brand-200 animate-fade-up" style="animation-delay: 0.2s;">
+                    At Falalu Schools, our educators are mentors, scholars, and guides dedicated to fostering academic excellence and personal growth.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== Leadership (Principal & Vice-Principal) ===== -->
+        <section class="py-section lg:py-32 px-4 sm:px-6 lg:px-8 bg-white dark:bg-brand-900">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center reveal mb-16">
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-900 dark:text-white">School Leadership</h2>
+                    <p class="text-brand-700 dark:text-brand-200 text-lg mt-2 max-w-2xl mx-auto">Visionary leaders steering the academy toward a bright future.</p>
+                </div>
+
+                <!-- Principal -->
+                <div class="grid lg:grid-cols-2 gap-12 items-center mb-24 reveal">
+                    <div class="relative">
+                        <div class="aspect-[4/5] rounded-2xl overflow-hidden border border-brand-200/30 dark:border-brand-700/30 shadow-sm">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3Dp_KdXBhuypEN-idf3jAM7SCnPH7PaNyP2u6_qjJcdYCKl-ZjIapqYi1JWvGaX1ROKXmC9uVla-Zl7pORoE8C2qtf9OPEYFOePJcW301X_SaEmKYT5K1-Edve_aC2HKCDiavIq1vaZikOewID4ELLFt118SZf9bjjp3JsjB0QP5NIob7bX9oafaZBDOotKoyLSKK5FhY8oN0nRk2BmcUch7NvXELIhxX_b6IQhGZIvk-Y-x6uzQItqdLZYzA-RwovseO5PpRlizE" alt="Dr. Eleanor Vance" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-accent-500/20 rounded-full blur-2xl"></div>
+                    </div>
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-accent-50 text-accent-700 dark:bg-accent-900 dark:text-accent-200 tracking-wide uppercase mb-4">Principal</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-brand-900 dark:text-white mb-2">Dr. Eleanor Vance</h3>
+                        <p class="text-accent-500 font-semibold text-sm uppercase tracking-wider mb-6">PhD Educational Leadership, Oxford</p>
+                        <p class="text-brand-700 dark:text-brand-200 mb-6 leading-relaxed">
+                            With over 30 years of experience in transformative education, Dr. Vance leads Falalu Schools with a commitment to academic rigor and holistic development. Her strategic vision has driven curriculum innovation and an inclusive culture of excellence.
+                        </p>
+                        <a href="#" class="inline-flex items-center gap-2 font-semibold text-accent-500 hover:text-accent-600 transition">
+                            Read Full Profile
+                            <span class="material-symbols-outlined text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Vice-Principal -->
+                <div class="grid lg:grid-cols-2 gap-12 items-center reveal">
+                    <div class="order-2 lg:order-1">
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-accent-50 text-accent-700 dark:bg-accent-900 dark:text-accent-200 tracking-wide uppercase mb-4">Vice-Principal</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-brand-900 dark:text-white mb-2">Mr. Julian Thorne</h3>
+                        <p class="text-accent-500 font-semibold text-sm uppercase tracking-wider mb-6">M.Ed. Curriculum & Instruction</p>
+                        <p class="text-brand-700 dark:text-brand-200 mb-6 leading-relaxed">
+                            Mr. Thorne oversees student affairs, pastoral care, and community engagement. His student-first approach ensures every learner receives the support they need to thrive academically and personally.
+                        </p>
+                        <a href="#" class="inline-flex items-center gap-2 font-semibold text-accent-500 hover:text-accent-600 transition">
+                            Read Full Profile
+                            <span class="material-symbols-outlined text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                    <div class="relative order-1 lg:order-2">
+                        <div class="aspect-[4/5] rounded-2xl overflow-hidden border border-brand-200/30 dark:border-brand-700/30 shadow-sm">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJKD1TyggbIJW9kTCs3nuvTNQjDXV_PoC_Kzbh512QOE5ig7ofE2_nR5s1qMBuShU7Ay5aEF4yZB1OCY80oQsk1xVWvwQRVcF4DV80hST000eZ72G0Dl8lvzO1F3i2jlt4-l0KqFZf4HwM-Ui8sTenu2ykSmWzHXBXsXMBH0AaaKp-auYPJCpdS5dwlRiPXac0Jt-P8XRZthB39jNCgqRb9VzNuZwaLIUQ6lVredIkABpPBBLirUro9aEbkb8dXAtiloz-dn8D0QRt" alt="Mr. Julian Thorne" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-accent-500/20 rounded-full blur-2xl"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Teaching Staff Grid ===== -->
+        <section class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 bg-brand-50 dark:bg-brand-950">
+            <div class="max-w-7xl mx-auto reveal">
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-900 dark:text-white text-center mb-12">Teaching Staff</h2>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Staff 1 -->
+                    <div class="staff-card bg-white dark:bg-brand-900 rounded-2xl overflow-hidden border border-brand-200/30 dark:border-brand-700/30 group hover:shadow-lg transition">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV3Boz0tflxLC0fuKIndxhY-Ysx6Gs4DCN0r2C8uKfehnVNVdaDeitGe4Olxpfg4WNzUDvYER6RJ2DP-x8RVbC5MecrijAxbnLAeWcLBLEo1F_XPagU_6T482zde0RYgfu6SG-rSKjkjam_Mjiih1cybHMB7sFzYFURGerx6pgrbx7tgRNgHEIPfOjvSAn5JXV5LM0paK8UQ-YzhYjPrj973VWZtbIbgtnH-iCW1BVo4NWxUso_w-dfi-KyELX-658ROhQEcK0YZyO" alt="Prof. Arthur Pendelton" class="w-full h-full object-cover staff-img">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-brand-900 dark:text-white text-lg">Prof. Arthur Pendelton</h3>
+                            <p class="text-accent-500 text-xs uppercase tracking-wider font-semibold mb-2">Head of Sciences</p>
+                            <p class="text-brand-600 dark:text-brand-300 text-sm">Advanced physics & robotics specialist. Leads the STEM initiative with hands-on discovery.</p>
+                        </div>
+                    </div>
+
+                    <!-- Staff 2 -->
+                    <div class="staff-card bg-white dark:bg-brand-900 rounded-2xl overflow-hidden border border-brand-200/30 dark:border-brand-700/30 group hover:shadow-lg transition">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5-XR3_ZKKBufJzeUBooTwDRJR9qhk80scK6BXrmy7HI3aTwkGhvwZhznWNPowP6hlWKmSsPPx5Q022Twaer_dr-249NSlPAbjheAGso7Rm4_6OAF62O2-7wSTNX-5Qno1q9XrHJlG4C3O8mTQLWEcwSYvsvKcStQO2m3177pramBUXXz2jinp_ySKz_-YY79qANnj8CLv3v7efrcXvY78pB6evsFIkareBFzmjtbg7xQYvjkHDeeqiOpSUZnY625x-74QMFoJCRrS" alt="Dr. Clara Hastings" class="w-full h-full object-cover staff-img">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-brand-900 dark:text-white text-lg">Dr. Clara Hastings</h3>
+                            <p class="text-accent-500 text-xs uppercase tracking-wider font-semibold mb-2">Head of Humanities</p>
+                            <p class="text-brand-600 dark:text-brand-300 text-sm">Brings history alive through critical debate and analytical writing.</p>
+                        </div>
+                    </div>
+
+                    <!-- Staff 3 -->
+                    <div class="staff-card bg-white dark:bg-brand-900 rounded-2xl overflow-hidden border border-brand-200/30 dark:border-brand-700/30 group hover:shadow-lg transition">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv6yUGFCX6kG2zNLnOusiwDshEc--np2eW5ddBk9HFaNBi0KBxxOMSQVdB-UwCCbxvLPHt_HbXJUKs6U6hiUDt6C5XX-YrZQPf0AZ_Spit3DSAkD9asTmiMta-8neFkWiopdk7kmMgJgh-JOxCX2XE1D9-gZUC0OVGumoluAVgIySQfzHXUtj6_7hTeQ3IQNCaYrG8nuMyj1olx4WCuySQyV5SRPjyvXs87so8-ztWrQiTt2DLMqM896xrLvkYBXOlIK3YdFUOUJPz" alt="Mr. Julian Thorne" class="w-full h-full object-cover staff-img">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-brand-900 dark:text-white text-lg">Mr. Julian Thorne</h3>
+                            <p class="text-accent-500 text-xs uppercase tracking-wider font-semibold mb-2">Head of Mathematics</p>
+                            <p class="text-brand-600 dark:text-brand-300 text-sm">Veteran educator, demystifies complex calculus with clarity and enthusiasm.</p>
+                        </div>
+                    </div>
+
+                    <!-- Staff 4 -->
+                    <div class="staff-card bg-white dark:bg-brand-900 rounded-2xl overflow-hidden border border-brand-200/30 dark:border-brand-700/30 group hover:shadow-lg transition">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJC1ixQfma23jnr3eBRETdmWew3bFNQkAi0nmsyPKBuuN0sXXkwIF7Om0Ib5ZVSUIh4xktVTIplVRz8vbR1YHaMamFs7c9NPJVc5tkPOPK92PwpjgKHIu6wrcqfYvRmjTje0YVjb9Xn43itzafpWg8p7gjSiPb0wzeAAbeQtyENfTME8voj4YMXWaNcREs09XPeBymNDNhROW4tvau6rm2bXyozwZavts97ZLjGXmawceObm0QQHHrus-OsVAQtzmjyf7mMUtPutj3" alt="Ms. Elena Rostova" class="w-full h-full object-cover staff-img">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-brand-900 dark:text-white text-lg">Ms. Elena Rostova</h3>
+                            <p class="text-accent-500 text-xs uppercase tracking-wider font-semibold mb-2">Head of Fine Arts</p>
+                            <p class="text-brand-600 dark:text-brand-300 text-sm">Inspires creativity across mediums, encouraging unique artistic expression.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Administrative Staff ===== -->
+        <section class="py-section lg:py-32 px-4 sm:px-6 lg:px-8 bg-white dark:bg-brand-900">
+            <div class="max-w-4xl mx-auto reveal">
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-900 dark:text-white text-center mb-12">Administrative Team</h2>
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div class="flex items-center gap-4 p-5 rounded-2xl bg-warm dark:bg-brand-800/20 border border-brand-200/30 dark:border-brand-700/30">
+                        <div class="w-14 h-14 rounded-full bg-accent-100 dark:bg-accent-900 flex items-center justify-center text-accent-600 dark:text-accent-300 font-bold text-xl">S</div>
+                        <div>
+                            <h4 class="font-semibold text-brand-900 dark:text-white">Sarah Adebayo</h4>
+                            <p class="text-brand-500 dark:text-brand-400 text-sm">Registrar</p>
+                            <p class="text-brand-400 text-xs">s.adebayo@falaluschools.edu.ng</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-5 rounded-2xl bg-warm dark:bg-brand-800/20 border border-brand-200/30 dark:border-brand-700/30">
+                        <div class="w-14 h-14 rounded-full bg-accent-100 dark:bg-accent-900 flex items-center justify-center text-accent-600 dark:text-accent-300 font-bold text-xl">M</div>
+                        <div>
+                            <h4 class="font-semibold text-brand-900 dark:text-white">Michael Okonkwo</h4>
+                            <p class="text-brand-500 dark:text-brand-400 text-sm">Bursar</p>
+                            <p class="text-brand-400 text-xs">m.okonkwo@falaluschools.edu.ng</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-5 rounded-2xl bg-warm dark:bg-brand-800/20 border border-brand-200/30 dark:border-brand-700/30">
+                        <div class="w-14 h-14 rounded-full bg-accent-100 dark:bg-accent-900 flex items-center justify-center text-accent-600 dark:text-accent-300 font-bold text-xl">A</div>
+                        <div>
+                            <h4 class="font-semibold text-brand-900 dark:text-white">Aisha Bello</h4>
+                            <p class="text-brand-500 dark:text-brand-400 text-sm">Head of Admissions</p>
+                            <p class="text-brand-400 text-xs">a.bello@falaluschools.edu.ng</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-5 rounded-2xl bg-warm dark:bg-brand-800/20 border border-brand-200/30 dark:border-brand-700/30">
+                        <div class="w-14 h-14 rounded-full bg-accent-100 dark:bg-accent-900 flex items-center justify-center text-accent-600 dark:text-accent-300 font-bold text-xl">D</div>
+                        <div>
+                            <h4 class="font-semibold text-brand-900 dark:text-white">David Emeka</h4>
+                            <p class="text-brand-500 dark:text-brand-400 text-sm">IT Administrator</p>
+                            <p class="text-brand-400 text-xs">d.emeka@falaluschools.edu.ng</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Staff Directory (Search) ===== -->
+        <section class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 bg-brand-50 dark:bg-brand-950">
+            <div class="max-w-3xl mx-auto reveal">
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-900 dark:text-white text-center mb-8">Staff Directory</h2>
+                <div class="relative mb-8">
+                    <input type="text" id="directory-search" placeholder="Search by name or department..." class="w-full px-5 py-4 pl-12 rounded-full border border-brand-200 dark:border-brand-700 bg-white dark:bg-brand-800 text-brand-900 dark:text-white placeholder-brand-400 focus:ring-2 focus:ring-accent-500 outline-none">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-brand-400">search</span>
+                </div>
+                <ul id="directory-list" class="space-y-3">
+                    <!-- Pre-filled items (dynamic filtering with JS) -->
+                    <li class="p-4 bg-white dark:bg-brand-900 rounded-xl border border-brand-200/30 dark:border-brand-700/30 flex items-center justify-between" data-name="Dr. Eleanor Vance" data-dept="Administration">
+                        <div>
+                            <p class="font-semibold text-brand-900 dark:text-white">Dr. Eleanor Vance</p>
+                            <p class="text-sm text-brand-500">Principal</p>
+                        </div>
+                        <a href="mailto:e.vance@falaluschools.edu.ng" class="text-accent-500 text-sm hover:underline">Email</a>
+                    </li>
+                    <li class="p-4 bg-white dark:bg-brand-900 rounded-xl border border-brand-200/30 dark:border-brand-700/30 flex items-center justify-between" data-name="Mr. Julian Thorne" data-dept="Administration">
+                        <div>
+                            <p class="font-semibold text-brand-900 dark:text-white">Mr. Julian Thorne</p>
+                            <p class="text-sm text-brand-500">Vice-Principal</p>
+                        </div>
+                        <a href="mailto:j.thorne@falaluschools.edu.ng" class="text-accent-500 text-sm hover:underline">Email</a>
+                    </li>
+                    <li class="p-4 bg-white dark:bg-brand-900 rounded-xl border border-brand-200/30 dark:border-brand-700/30 flex items-center justify-between" data-name="Prof. Arthur Pendelton" data-dept="Sciences">
+                        <div>
+                            <p class="font-semibold text-brand-900 dark:text-white">Prof. Arthur Pendelton</p>
+                            <p class="text-sm text-brand-500">Head of Sciences</p>
+                        </div>
+                        <a href="mailto:a.pendelton@falaluschools.edu.ng" class="text-accent-500 text-sm hover:underline">Email</a>
+                    </li>
+                    <li class="p-4 bg-white dark:bg-brand-900 rounded-xl border border-brand-200/30 dark:border-brand-700/30 flex items-center justify-between" data-name="Dr. Clara Hastings" data-dept="Humanities">
+                        <div>
+                            <p class="font-semibold text-brand-900 dark:text-white">Dr. Clara Hastings</p>
+                            <p class="text-sm text-brand-500">Head of Humanities</p>
+                        </div>
+                        <a href="mailto:c.hastings@falaluschools.edu.ng" class="text-accent-500 text-sm hover:underline">Email</a>
+                    </li>
+                    <li class="p-4 bg-white dark:bg-brand-900 rounded-xl border border-brand-200/30 dark:border-brand-700/30 flex items-center justify-between" data-name="Sarah Adebayo" data-dept="Registrar">
+                        <div>
+                            <p class="font-semibold text-brand-900 dark:text-white">Sarah Adebayo</p>
+                            <p class="text-sm text-brand-500">Registrar</p>
+                        </div>
+                        <a href="mailto:s.adebayo@falaluschools.edu.ng" class="text-accent-500 text-sm hover:underline">Email</a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="bg-brand-900 dark:bg-brand-950 text-brand-100 py-16 lg:py-20 px-4 sm:px-6 lg:px-8 border-t border-brand-700/30">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
+            <div class="lg:col-span-2">
+                <a href="index.html" class="text-2xl font-display font-bold text-white flex items-center gap-2 mb-4">
+                    <span class="material-symbols-outlined text-accent-400">school</span>
+                    Falalu Schools
+                </a>
+                <p class="text-brand-300 text-sm max-w-xs">Excellence in Education since 1985. Shaping future leaders with knowledge, character, and innovation.</p>
+                <div class="flex gap-3 mt-6">
+                    <a href="#" class="w-9 h-9 rounded-full bg-brand-800 hover:bg-accent-500 flex items-center justify-center text-white transition" aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+                    </a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-brand-800 hover:bg-accent-500 flex items-center justify-center text-white transition" aria-label="X (Twitter)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-brand-800 hover:bg-accent-500 flex items-center justify-center text-white transition" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2m-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 010 2.5 1.25 1.25 0 010-2.5M12 7a5 5 0 015 5 5 5 0 01-5 5 5 5 0 01-5-5 5 5 0 015-5m0 2a3 3 0 00-3 3 3 3 0 003 3 3 3 0 003-3 3 3 0 00-3-3z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-brand-300">
+                    <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                    <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="admissions.html" class="hover:text-white transition">Admissions</a></li>
+                    <li><a href="academics.html" class="hover:text-white transition">Academics</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Contact</h4>
+                <ul class="space-y-3 text-sm text-brand-300">
+                    <li class="flex items-start gap-2"><span class="material-symbols-outlined text-sm mt-0.5">location_on</span> 123 Academic Way, Abuja, Nigeria</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">call</span> +234 800 000 0000</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">mail</span> info@falaluschools.edu.ng</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Office Hours</h4>
+                <ul class="space-y-2 text-sm text-brand-300">
+                    <li>Mon - Fri: 7:30 AM - 4:00 PM</li>
+                    <li>Sat: 9:00 AM - 1:00 PM</li>
+                    <li>Sun: Closed</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-10 pt-6 border-t border-brand-700/30 text-center text-brand-400 text-sm">
+            &copy; 2024 Falalu Schools. All rights reserved. | <a href="#" class="hover:text-white">Privacy Policy</a> | <a href="#" class="hover:text-white">Terms of Service</a>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/2348000000000" target="_blank" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-green-500 text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform" aria-label="Chat on WhatsApp">
+        <span class="material-symbols-outlined text-3xl">chat</span>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Dark mode toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+
+        function setTheme(isDark) {
+            if (isDark) {
+                html.classList.add('dark');
+                themeIcon.textContent = 'light_mode';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                html.classList.remove('dark');
+                themeIcon.textContent = 'dark_mode';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            setTheme(true);
+        } else {
+            setTheme(false);
+        }
+
+        themeToggle.addEventListener('click', () => {
+            setTheme(!html.classList.contains('dark'));
+        });
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('.material-symbols-outlined');
+            icon.textContent = mobileMenu.classList.contains('hidden') ? 'menu' : 'close';
+        });
+
+        // Scroll reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        revealElements.forEach(el => observer.observe(el));
+
+        // Staff directory search
+        const searchInput = document.getElementById('directory-search');
+        const directoryItems = document.querySelectorAll('#directory-list li');
+
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.toLowerCase().trim();
+            directoryItems.forEach(item => {
+                const name = item.getAttribute('data-name').toLowerCase();
+                const dept = item.getAttribute('data-dept').toLowerCase();
+                if (name.includes(query) || dept.includes(query)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

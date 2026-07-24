@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Falalu Schools - Our history, mission, vision, core values, leadership, and achievements.">
+    <title>About Us | Falalu Schools</title>
+
+    <!-- Tailwind CSS + Forms plugin -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f4f7fb',
+                            100: '#e8eef6',
+                            200: '#cbd8ed',
+                            300: '#9db7df',
+                            400: '#6b91cc',
+                            500: '#4b73b9',
+                            600: '#3a5b9e',
+                            700: '#324a80',
+                            800: '#2d3f6a',
+                            900: '#0a1628',
+                            950: '#060e1a',
+                        },
+                        accent: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            800: '#1e3a8a',
+                            900: '#1e3a5f',
+                        },
+                        warm: '#f8f7f4',
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    },
+                    spacing: {
+                        'section': '160px',
+                        'gutter': '24px',
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.7s ease-out forwards',
+                        'gradient': 'gradientShift 8s ease infinite',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: 0, transform: 'translateY(30px)' },
+                            '100%': { opacity: 1, transform: 'translateY(0)' },
+                        },
+                        gradientShift: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark .glass-nav {
+            background: rgba(10, 22, 40, 0.85);
+        }
+
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 24px;
+            width: 2px;
+            background-color: #cbd8ed;
+        }
+        .dark .timeline-line::before {
+            background-color: #2d3f6a;
+        }
+        @media (min-width: 768px) {
+            .timeline-line::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-warm dark:bg-brand-950 text-brand-900 dark:text-brand-100 font-body antialiased">
+
+    <!-- ===== Header (consistent with Home) ===== -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-nav border-b border-brand-200/20 dark:border-brand-700/30 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <a href="#" class="flex items-center gap-2 text-brand-900 dark:text-white font-display text-2xl lg:text-3xl font-bold tracking-tight">
+                    <span class="material-symbols-outlined text-accent-500 text-3xl">school</span>
+                    Falalu Schools
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium">
+                    <a href="index.html" class="text-brand-700 dark:text-brand-200 hover:text-accent-500 transition">Home</a>
+                    <a href="#" class="text-accent-600 dark:text-accent-400 border-b-2 border-accent-500 pb-1">About Us</a>
+                    <a href="#" class="text-brand-700 dark:text-brand-200 hover:text-accent-500 transition">Admissions</a>
+                    <a href="#" class="text-brand-700 dark:text-brand-200 hover:text-accent-500 transition">Academics</a>
+                    <a href="#" class="text-brand-700 dark:text-brand-200 hover:text-accent-500 transition">Gallery</a>
+                    <a href="#" class="text-brand-700 dark:text-brand-200 hover:text-accent-500 transition">News</a>
+                    <a href="#" class="text-brand-700 dark:text-brand-200 hover:text-accent-500 transition">Staff</a>
+                    <a href="#" class="text-brand-700 dark:text-brand-200 hover:text-accent-500 transition">Contact</a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <button id="theme-toggle" class="p-2 rounded-full text-brand-700 dark:text-brand-200 hover:bg-brand-100 dark:hover:bg-brand-800 transition-colors" aria-label="Toggle dark mode">
+                        <span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
+                    </button>
+                    <a href="#" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-accent-500 text-white text-sm font-semibold hover:bg-accent-600 transition shadow-lg shadow-accent-500/25 active:scale-95">
+                        Apply Now
+                    </a>
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-full text-brand-700 dark:text-brand-200 hover:bg-brand-100 dark:hover:bg-brand-800" aria-label="Open menu">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="lg:hidden hidden border-t border-brand-200/20 dark:border-brand-700/30 bg-white/95 dark:bg-brand-900/95 backdrop-blur-md">
+            <nav class="flex flex-col px-4 py-4 gap-3 text-sm font-medium">
+                <a href="index.html" class="text-brand-700 dark:text-brand-200 py-2 pl-3 hover:text-accent-500">Home</a>
+                <a href="#" class="text-accent-600 dark:text-accent-400 py-2 border-l-4 border-accent-500 pl-3">About Us</a>
+                <a href="#" class="text-brand-700 dark:text-brand-200 py-2 pl-3 hover:text-accent-500">Admissions</a>
+                <a href="#" class="text-brand-700 dark:text-brand-200 py-2 pl-3 hover:text-accent-500">Academics</a>
+                <a href="#" class="text-brand-700 dark:text-brand-200 py-2 pl-3 hover:text-accent-500">Gallery</a>
+                <a href="#" class="text-brand-700 dark:text-brand-200 py-2 pl-3 hover:text-accent-500">News</a>
+                <a href="#" class="text-brand-700 dark:text-brand-200 py-2 pl-3 hover:text-accent-500">Staff</a>
+                <a href="#" class="text-brand-700 dark:text-brand-200 py-2 pl-3 hover:text-accent-500">Contact</a>
+                <a href="#" class="inline-flex items-center justify-center px-5 py-2.5 mt-2 rounded-full bg-accent-500 text-white text-sm font-semibold hover:bg-accent-600 transition">Apply Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pt-16 lg:pt-20">
+
+        <!-- ===== Hero Section ===== -->
+        <section class="relative h-[60vh] min-h-[400px] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD4mABNyk5sPg0MmXqhMBtgXWSJ3fash6-RTQx_TnBJTNqlghDOjP48fggUttdOa7KxI0SBEQI2g7JWYdcVH1MMbrM30nmFimamcbpPogWC3y2etDoJsm-BL2eXzlQf30EV2uBco1Z5bvvVqdzSPRDB4WDT3Im4ziXO5xG4NsCwPLvJCt1QePrYWlP9LqRxl2UUXAS7Jdw6mEs3TtCTeu87heecihX645kRQkOQrTXnC6k_BdH7xMG2TtubWKzxUgToRD96ktlyXpH5');"></div>
+            <div class="absolute inset-0 bg-brand-900/60 mix-blend-multiply"></div>
+            <div class="relative z-10 text-center px-4">
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-4 animate-fade-up">Our Legacy of Excellence</h1>
+                <p class="text-lg sm:text-xl text-brand-200 max-w-2xl mx-auto animate-fade-up" style="animation-delay: 0.2s;">Cultivating minds and shaping futures since 1985 through academic rigor and a commitment to community.</p>
+            </div>
+        </section>
+
+        <!-- ===== Mission, Vision, Core Values (Bento Grid) ===== -->
+        <section class="py-section lg:py-32 px-4 sm:px-6 lg:px-8 bg-white dark:bg-brand-900">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+                    <!-- Mission -->
+                    <div class="md:col-span-2 p-8 lg:p-12 rounded-2xl bg-warm dark:bg-brand-800/20 border border-brand-200/30 dark:border-brand-700/30">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 rounded-full bg-accent-100 dark:bg-accent-900 flex items-center justify-center text-accent-600 dark:text-accent-300">
+                                <span class="material-symbols-outlined text-2xl">school</span>
+                            </div>
+                            <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-900 dark:text-white">Our Mission</h2>
+                        </div>
+                        <p class="text-brand-700 dark:text-brand-200 text-lg leading-relaxed">
+                            To provide an exceptional educational environment that challenges students to achieve their highest intellectual, personal, and ethical potential. We foster a lifelong love of learning and prepare individuals to become responsible global citizens.
+                        </p>
+                    </div>
+
+                    <!-- Vision -->
+                    <div class="relative p-8 lg:p-12 rounded-2xl bg-accent-500 text-white overflow-hidden">
+                        <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4 relative z-10">Our Vision</h2>
+                        <p class="text-white/90 text-lg relative z-10">
+                            To be the premier institution of learning, recognized globally for innovation, academic preeminence, and the development of leaders who inspire positive change.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Core Values -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8 reveal">
+                    <div class="p-8 text-center rounded-2xl bg-warm dark:bg-brand-800/20 border border-brand-200/30 dark:border-brand-700/30 hover:-translate-y-1 transition-transform">
+                        <span class="material-symbols-outlined text-4xl text-accent-500 mb-4">verified_user</span>
+                        <h3 class="font-display text-2xl font-bold text-brand-900 dark:text-white mb-2">Integrity</h3>
+                        <p class="text-brand-600 dark:text-brand-300 text-sm">Upholding the highest moral and ethical standards in all pursuits.</p>
+                    </div>
+                    <div class="p-8 text-center rounded-2xl bg-warm dark:bg-brand-800/20 border border-brand-200/30 dark:border-brand-700/30 hover:-translate-y-1 transition-transform">
+                        <span class="material-symbols-outlined text-4xl text-accent-500 mb-4">star</span>
+                        <h3 class="font-display text-2xl font-bold text-brand-900 dark:text-white mb-2">Excellence</h3>
+                        <p class="text-brand-600 dark:text-brand-300 text-sm">Striving for outstanding achievement in academics, arts, and athletics.</p>
+                    </div>
+                    <div class="p-8 text-center rounded-2xl bg-warm dark:bg-brand-800/20 border border-brand-200/30 dark:border-brand-700/30 hover:-translate-y-1 transition-transform">
+                        <span class="material-symbols-outlined text-4xl text-accent-500 mb-4">group</span>
+                        <h3 class="font-display text-2xl font-bold text-brand-900 dark:text-white mb-2">Community</h3>
+                        <p class="text-brand-600 dark:text-brand-300 text-sm">Fostering a supportive, inclusive, and collaborative environment.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== School History Timeline ===== -->
+        <section class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 bg-brand-50 dark:bg-brand-950">
+            <div class="max-w-6xl mx-auto text-center reveal mb-16">
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-900 dark:text-white">Our History</h2>
+                <p class="text-brand-700 dark:text-brand-200 text-lg max-w-2xl mx-auto mt-2">A journey of growth, innovation, and unyielding dedication to education.</p>
+            </div>
+
+            <div class="relative timeline-line max-w-6xl mx-auto py-8">
+                <!-- 1985 -->
+                <div class="relative flex flex-col md:flex-row items-center mb-16 md:mb-24 reveal">
+                    <div class="order-2 md:order-1 w-full md:w-5/12 pl-12 md:pl-0 md:text-right mt-6 md:mt-0">
+                        <div class="p-6 rounded-2xl bg-white dark:bg-brand-900 border border-brand-200/30 dark:border-brand-700/30">
+                            <h3 class="font-display text-2xl font-bold text-brand-900 dark:text-white mb-2">Foundation</h3>
+                            <p class="text-brand-600 dark:text-brand-300 text-sm">Falalu Schools opened its doors to its first cohort of 50 students, operating out of a beautifully restored manor house.</p>
+                        </div>
+                    </div>
+                    <div class="absolute left-6 md:left-1/2 transform md:-translate-x-1/2 w-12 h-12 rounded-full bg-accent-500 border-4 border-white dark:border-brand-900 flex items-center justify-center z-10">
+                        <span class="text-white font-bold text-sm">1985</span>
+                    </div>
+                    <div class="order-1 md:order-3 w-full md:w-5/12 pl-20 md:pl-0">
+                        <div class="h-48 md:h-64 rounded-2xl bg-cover bg-center shadow-sm" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXLPjFdNJNEMMj4sXN_Rb3n0Ln0k_lqJUlG0M1qq3Rg1V4_Ht0XhgdErRneYCTah8lRTZD6yQR4iiFXUNeJ_cwYf1vW9KOIhoqGu2QIXj1QY4EuUK_F2-E0-W4ReeHj1atYrE5hJ2jbfh49JFLeHwKS3QJfUWrgsA4Welx9OTs5I1-CzB28xI-5cljyY4gPHVJtKxMooeN5f9HOJZpdoQC7CI59UtFAP1M7cy7mdXGUr-2V-tLH5fsOD0JHodBhP4UrQTmLDDEIKpJ');"></div>
+                    </div>
+                </div>
+
+                <!-- 1998 -->
+                <div class="relative flex flex-col md:flex-row items-center mb-16 md:mb-24 reveal">
+                    <div class="order-1 md:order-1 w-full md:w-5/12 pl-20 md:pr-0 md:text-right">
+                        <div class="h-48 md:h-64 rounded-2xl bg-cover bg-center shadow-sm" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAqjJ7R6CNj30MBVbBWzZnTCsIUff4d5H8UjVX5WRz5XE6ZpCeQRIjyAuhqUSNoIqs-8cBhPMU5-S6y4nhd-O5ISDDJWTMgIZfcGZ2aEbgASmPlQP4QV9XmFSTanQApyw7mqYpol1VW1DNjMfBGXHyeIKai52s0EVY2femoG3rzbo5LPdNtgOjw4-pboQKxDJKV_dYm1AZaYoswgcCvNAvTkctO6wQferb_lVi8Mao8yIuxeE-Wvme0_swyFU_4Lg_cLahrJrU1eVC3');"></div>
+                    </div>
+                    <div class="absolute left-6 md:left-1/2 transform md:-translate-x-1/2 w-12 h-12 rounded-full bg-accent-500 border-4 border-white dark:border-brand-900 flex items-center justify-center z-10">
+                        <span class="text-white font-bold text-sm">1998</span>
+                    </div>
+                    <div class="order-2 md:order-3 w-full md:w-5/12 pl-12 md:pl-0 mt-6 md:mt-0">
+                        <div class="p-6 rounded-2xl bg-white dark:bg-brand-900 border border-brand-200/30 dark:border-brand-700/30">
+                            <h3 class="font-display text-2xl font-bold text-brand-900 dark:text-white mb-2">Campus Expansion</h3>
+                            <p class="text-brand-600 dark:text-brand-300 text-sm">The North Wing was completed, adding state-of-the-art science laboratories and expanding capacity to 500 students.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2015 -->
+                <div class="relative flex flex-col md:flex-row items-center reveal">
+                    <div class="order-2 md:order-1 w-full md:w-5/12 pl-12 md:pl-0 md:text-right mt-6 md:mt-0">
+                        <div class="p-6 rounded-2xl bg-white dark:bg-brand-900 border border-brand-200/30 dark:border-brand-700/30">
+                            <h3 class="font-display text-2xl font-bold text-brand-900 dark:text-white mb-2">Athletic Complex</h3>
+                            <p class="text-brand-600 dark:text-brand-300 text-sm">Inauguration of the comprehensive sports complex, solidifying our commitment to physical excellence alongside academic achievement.</p>
+                        </div>
+                    </div>
+                    <div class="absolute left-6 md:left-1/2 transform md:-translate-x-1/2 w-12 h-12 rounded-full bg-accent-500 border-4 border-white dark:border-brand-900 flex items-center justify-center z-10">
+                        <span class="text-white font-bold text-sm">2015</span>
+                    </div>
+                    <div class="order-1 md:order-3 w-full md:w-5/12 pl-20 md:pl-0">
+                        <div class="h-48 md:h-64 rounded-2xl bg-cover bg-center shadow-sm" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBwbUiWQnQgSUfJ7583XhOAyrAmQj2hoeHsgE85fLYjavODvuVb2DwYwnadKNgCcv-zq5WyP6krz-VKyeJIaRw8l0T-SBYlMCAGd0-c2FQOPm32XwgLRdYxb0GR6l2aJ03jx2r0O66zBkQ3bNR6pD_KAO14tkwYKD2QUX2iNbE2eRIvzgjqUmeUfgMHdOGfUknFssJW4iF2p9uu3Kc0_GbYzKbhH7qj4eH-8McEZnObQ2fdxGgNmLwR91A2NnQeJl079wvWWzb_Oezm');"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Leadership Team ===== -->
+        <section class="py-section lg:py-32 px-4 sm:px-6 lg:px-8 bg-white dark:bg-brand-900">
+            <div class="max-w-6xl mx-auto text-center reveal mb-16">
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-900 dark:text-white">Leadership Team</h2>
+                <p class="text-brand-700 dark:text-brand-200 text-lg max-w-2xl mx-auto mt-2">Guided by experienced educators dedicated to student success.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto reveal">
+                <div class="rounded-2xl overflow-hidden border border-brand-200/30 dark:border-brand-700/30 bg-warm dark:bg-brand-800/20 group hover:shadow-lg transition">
+                    <div class="h-80 overflow-hidden">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3Dp_KdXBhuypEN-idf3jAM7SCnPH7PaNyP2u6_qjJcdYCKl-ZjIapqYi1JWvGaX1ROKXmC9uVla-Zl7pORoE8C2qtf9OPEYFOePJcW301X_SaEmKYT5K1-Edve_aC2HKCDiavIq1vaZikOewID4ELLFt118SZf9bjjp3JsjB0QP5NIob7bX9oafaZBDOotKoyLSKK5FhY8oN0nRk2BmcUch7NvXELIhxX_b6IQhGZIvk-Y-x6uzQItqdLZYzA-RwovseO5PpRlizE" alt="Dr. Eleanor Vance" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-display text-2xl font-bold text-brand-900 dark:text-white">Dr. Eleanor Vance</h3>
+                        <p class="text-accent-500 font-semibold text-sm uppercase tracking-wider mb-2">Principal</p>
+                        <p class="text-brand-600 dark:text-brand-300 text-sm">Over 30 years in educational leadership, driving academic excellence and innovation.</p>
+                    </div>
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-brand-200/30 dark:border-brand-700/30 bg-warm dark:bg-brand-800/20 group hover:shadow-lg transition">
+                    <div class="h-80 overflow-hidden">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJKD1TyggbIJW9kTCs3nuvTNQjDXV_PoC_Kzbh512QOE5ig7ofE2_nR5s1qMBuShU7Ay5aEF4yZB1OCY80oQsk1xVWvwQRVcF4DV80hST000eZ72G0Dl8lvzO1F3i2jlt4-l0KqFZf4HwM-Ui8sTenu2ykSmWzHXBXsXMBH0AaaKp-auYPJCpdS5dwlRiPXac0Jt-P8XRZthB39jNCgqRb9VzNuZwaLIUQ6lVredIkABpPBBLirUro9aEbkb8dXAtiloz-dn8D0QRt" alt="Mr. Julian Thorne" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-display text-2xl font-bold text-brand-900 dark:text-white">Mr. Julian Thorne</h3>
+                        <p class="text-accent-500 font-semibold text-sm uppercase tracking-wider mb-2">Vice-Principal</p>
+                        <p class="text-brand-600 dark:text-brand-300 text-sm">Oversees student affairs and community integration, ensuring every student finds their place.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Facilities & Awards ===== -->
+        <section class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 bg-brand-50 dark:bg-brand-950">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Facilities -->
+                    <div class="reveal">
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-900 dark:text-white mb-6">Our Facilities</h2>
+                        <ul class="space-y-4 text-brand-700 dark:text-brand-200">
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-accent-500 mt-0.5">check_circle</span>
+                                State-of-the-art science and computer laboratories
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-accent-500 mt-0.5">check_circle</span>
+                                Extensive library with digital resources
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-accent-500 mt-0.5">check_circle</span>
+                                Olympic-size swimming pool and sports complex
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-accent-500 mt-0.5">check_circle</span>
+                                Creative arts studios and music rooms
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-accent-500 mt-0.5">check_circle</span>
+                                Modern, tech-enabled classrooms
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Awards -->
+                    <div class="reveal">
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-900 dark:text-white mb-6">Awards & Achievements</h2>
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-xl bg-white dark:bg-brand-900 border border-brand-200/30 dark:border-brand-700/30 flex items-center gap-4">
+                                <span class="material-symbols-outlined text-3xl text-accent-500">emoji_events</span>
+                                <div>
+                                    <p class="font-semibold text-brand-900 dark:text-white">Best Private School Award 2023</p>
+                                    <p class="text-sm text-brand-500">National Education Excellence Council</p>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white dark:bg-brand-900 border border-brand-200/30 dark:border-brand-700/30 flex items-center gap-4">
+                                <span class="material-symbols-outlined text-3xl text-accent-500">emoji_events</span>
+                                <div>
+                                    <p class="font-semibold text-brand-900 dark:text-white">STEM Innovation Leader 2022</p>
+                                    <p class="text-sm text-brand-500">West African Science Fair</p>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white dark:bg-brand-900 border border-brand-200/30 dark:border-brand-700/30 flex items-center gap-4">
+                                <span class="material-symbols-outlined text-3xl text-accent-500">emoji_events</span>
+                                <div>
+                                    <p class="font-semibold text-brand-900 dark:text-white">Outstanding Community Service 2021</p>
+                                    <p class="text-sm text-brand-500">Local Government Education Authority</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== Footer (consistent) ===== -->
+    <footer class="bg-brand-900 dark:bg-brand-950 text-brand-100 py-16 lg:py-20 px-4 sm:px-6 lg:px-8 border-t border-brand-700/30">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
+            <div class="lg:col-span-2">
+                <a href="#" class="text-2xl font-display font-bold text-white flex items-center gap-2 mb-4">
+                    <span class="material-symbols-outlined text-accent-400">school</span>
+                    Falalu Schools
+                </a>
+                <p class="text-brand-300 text-sm max-w-xs">Excellence in Education since 1985. Shaping future leaders with knowledge, character, and innovation.</p>
+                <div class="flex gap-3 mt-6">
+                    <a href="#" class="w-9 h-9 rounded-full bg-brand-800 hover:bg-accent-500 flex items-center justify-center text-white transition" aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+                    </a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-brand-800 hover:bg-accent-500 flex items-center justify-center text-white transition" aria-label="X (Twitter)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-brand-800 hover:bg-accent-500 flex items-center justify-center text-white transition" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2m-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 010 2.5 1.25 1.25 0 010-2.5M12 7a5 5 0 015 5 5 5 0 01-5 5 5 5 0 01-5-5 5 5 0 015-5m0 2a3 3 0 00-3 3 3 3 0 003 3 3 3 0 003-3 3 3 0 00-3-3z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-brand-300">
+                    <li><a href="#" class="hover:text-white transition">Home</a></li>
+                    <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Admissions</a></li>
+                    <li><a href="#" class="hover:text-white transition">Academics</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Contact</h4>
+                <ul class="space-y-3 text-sm text-brand-300">
+                    <li class="flex items-start gap-2"><span class="material-symbols-outlined text-sm mt-0.5">location_on</span> 123 Academic Way, Abuja, Nigeria</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">call</span> +234 800 000 0000</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">mail</span> info@falaluschools.edu.ng</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Office Hours</h4>
+                <ul class="space-y-2 text-sm text-brand-300">
+                    <li>Mon - Fri: 7:30 AM - 4:00 PM</li>
+                    <li>Sat: 9:00 AM - 1:00 PM</li>
+                    <li>Sun: Closed</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-10 pt-6 border-t border-brand-700/30 text-center text-brand-400 text-sm">
+            &copy; 2024 Falalu Schools. All rights reserved. | <a href="#" class="hover:text-white">Privacy Policy</a> | <a href="#" class="hover:text-white">Terms of Service</a>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/2348000000000" target="_blank" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-green-500 text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform" aria-label="Chat on WhatsApp">
+        <span class="material-symbols-outlined text-3xl">chat</span>
+    </a>
+
+    <!-- JavaScript (identical to Home) -->
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+
+        function setTheme(isDark) {
+            if (isDark) {
+                html.classList.add('dark');
+                themeIcon.textContent = 'light_mode';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                html.classList.remove('dark');
+                themeIcon.textContent = 'dark_mode';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            setTheme(true);
+        } else {
+            setTheme(false);
+        }
+
+        themeToggle.addEventListener('click', () => {
+            setTheme(!html.classList.contains('dark'));
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('.material-symbols-outlined');
+            icon.textContent = mobileMenu.classList.contains('hidden') ? 'menu' : 'close';
+        });
+
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        revealElements.forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
